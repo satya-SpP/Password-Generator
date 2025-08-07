@@ -1,0 +1,108 @@
+<html>
+<head>
+    <title>Password Generator App</title>
+    <style>
+    *{font-size:40px;text-align:center;}
+    body{background-color:#80471C;}
+    input[type=checkbox]{width:2%;height: 0.5em;}
+
+    h1{font-size:60px;color: black}
+
+    input[type=submit] {
+        background-color: #ffffff;
+        color: black;
+        padding: 10px 20px;
+        border: 2px solid black;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    input[type=submit]:hover {
+        background-color:#9A7B4F;
+        color: white;
+    }
+</style>
+
+</head>
+<body>
+    <h1><l>PASSWORD GENERATOR</l></h1>
+
+    <form onsubmit="show()">
+        <input type="number" id="len" placeholder="Enter Password Length">
+        <br/><br/>
+        <input type="checkbox" id="uc" />Uppercase
+        <input type="checkbox" id="di" />Digits
+        <input type="checkbox" id="sp" />Special
+        <br/><br/>
+        <input type="submit" value="Generate Password">
+    </form>
+    <h2 id="msg" />
+    <script>
+    function show()
+    {
+        event.preventDefault();
+
+        let len=document.getElementById("len");
+        let uc=document.getElementById("uc");
+        let di=document.getElementById("di");
+        let sp=document.getElementById("sp");
+        let msg=document.getElementById("msg");
+
+        if(len.value==="")
+        {
+            alert("Length cannot be Empty");
+            msg.innerHTML="";
+            len.focus();
+            return;
+        }
+        let le = parseInt(len.value);
+
+        if((le<6)||(le>12))
+        {
+            alert("Length should be between 6 and 12");
+            msg.innerHTML="";
+            len.focus();
+            return;
+        }
+
+        let lower = "abcdefghijklmnopqrstuvwxyz";
+        let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let digit = "0123456789";
+        let special = "!@#$%^&*()";
+
+        let text = lower;
+        let req = [];
+
+        if(uc.checked){
+            text = text + upper;
+            req.push(upper[Math.floor(Math.random()*upper.length)]);
+        }
+        if(di.checked){
+            text = text + digit;
+            req.push(digit[Math.floor(Math.random()*digit.length)]);
+        }
+        if(sp.checked){
+            text = text + special;
+            req.push(special[Math.floor(Math.random()*special.length)]);
+        }
+
+        let pw = "";
+        for(let i=1;i<=le-req.length;i++)
+        {
+            let r=parseInt(Math.random()*text.length);
+            pw=pw+text.charAt(r);
+        }
+
+        for(let i=0;i<req.length;i++)
+        {
+            pw = pw + req[i];
+        }
+
+        pw = pw.split('').sort(() => 0.5 - Math.random()).join('');
+        msg.innerHTML=pw;
+    }
+</script>
+
+</body>
+</html>
